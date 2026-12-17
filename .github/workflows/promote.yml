@@ -1,0 +1,36 @@
+name: Promote the templates
+
+# Publishes a released version of the templates (the asset of its GitHub release, never rebuilt)
+# to the templates bucket of staging, then of prod (Prod approval). Staging takes only a version
+# dev has, prod only one staging has. Run from main:
+#   gh workflow run promote.yml -R mairie360/Templates -f version=1.2.0 -f environment=staging
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Released version to publish (X.Y.Z, without v)"
+        required: true
+        type: string
+      environment:
+        description: "Target environment"
+        required: true
+        type: choice
+        options: [staging, prod]
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  promote:
+    if: github.ref == 'refs/heads/main'
+    uses: mairie360/CICD/.github/workflows/templates-promote.yml@993e2cdfc28871cc24e7a861feae27aa549c3d5e # claude/quirky-cray-3mek9e
+    with:
+      cicd_version: 993e2cdfc28871cc24e7a861feae27aa549c3d5e # claude/quirky-cray-3mek9e
+      version: ${{ inputs.version }}
+      environment: ${{ inputs.environment }}
+    # The publication key of the target bucket is a secret of the Staging / Prod environment.
+    secrets:
+      TEMPLATES_S3_ACCESS_KEY: ${{ secrets.TEMPLATES_S3_ACCESS_KEY }}
+      TEMPLATES_S3_SECRET_KEY: ${{ secrets.TEMPLATES_S3_SECRET_KEY }}
+      N8N_WEBHOOK_SECRET: ${{ secrets.N8N_WEBHOOK_SECRET }}

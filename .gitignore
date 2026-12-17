@@ -1,0 +1,4 @@
+# Built by the CI and by scripts/preview.sh, never committed.
+/bundle/
+/previews/
+/cicd-repo/

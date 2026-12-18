@@ -24,9 +24,9 @@ permissions:
 jobs:
   promote:
     if: github.ref == 'refs/heads/main'
-    uses: mairie360/CICD/.github/workflows/templates-promote.yml@0ec096747ab0cdb308fe79a5f633fc8f7bf08884 # claude/quirky-cray-3mek9e
+    uses: mairie360/CICD/.github/workflows/templates-promote.yml@403459018327b918e939c4a151b3845f550ef7eb # v6.5.0
     with:
-      cicd_version: 0ec096747ab0cdb308fe79a5f633fc8f7bf08884 # claude/quirky-cray-3mek9e
+      cicd_version: 403459018327b918e939c4a151b3845f550ef7eb # v6.5.0
       version: ${{ inputs.version }}
       environment: ${{ inputs.environment }}
     # The publication key of the target bucket is a secret of the Staging / Prod environment.

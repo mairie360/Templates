@@ -18,9 +18,9 @@ jobs:
   CICD:
     # MAIR-1273: pinned on the CICD branch of the epic until its release; re-pin both refs on the
     # release tag (Renovate then keeps them in step).
-    uses: mairie360/CICD/.github/workflows/templates-cicd.yml@0ec096747ab0cdb308fe79a5f633fc8f7bf08884 # claude/quirky-cray-3mek9e
+    uses: mairie360/CICD/.github/workflows/templates-cicd.yml@403459018327b918e939c4a151b3845f550ef7eb # v6.5.0
     with:
-      cicd_version: 0ec096747ab0cdb308fe79a5f633fc8f7bf08884 # claude/quirky-cray-3mek9e
+      cicd_version: 403459018327b918e939c4a151b3845f550ef7eb # v6.5.0
     # Only the secrets the reusable workflow declares; the publication key is a secret of the
     # Dev environment of this repo.
     secrets:

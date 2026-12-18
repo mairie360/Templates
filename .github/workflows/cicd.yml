@@ -1,0 +1,29 @@
+name: Templates CICD
+
+# Pull requests: the templates are bundled and checked with document-check of the mairie360-api
+# image of dev (same Typst version and data contracts as the API), then the CI self-test breaks
+# every template and requires the API to refuse it. On main: a semantic-release version is
+# bundled, checked, attached to the GitHub release and published to the dev bucket.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: read
+
+jobs:
+  CICD:
+    # MAIR-1273: pinned on the CICD branch of the epic until its release; re-pin both refs on the
+    # release tag (Renovate then keeps them in step).
+    uses: mairie360/CICD/.github/workflows/templates-cicd.yml@403459018327b918e939c4a151b3845f550ef7eb # v6.5.0
+    with:
+      cicd_version: 403459018327b918e939c4a151b3845f550ef7eb # v6.5.0
+    # Only the secrets the reusable workflow declares; the publication key is a secret of the
+    # Dev environment of this repo.
+    secrets:
+      TEMPLATES_S3_ACCESS_KEY: ${{ secrets.TEMPLATES_S3_ACCESS_KEY }}
+      TEMPLATES_S3_SECRET_KEY: ${{ secrets.TEMPLATES_S3_SECRET_KEY }}
+      N8N_WEBHOOK_SECRET: ${{ secrets.N8N_WEBHOOK_SECRET }}

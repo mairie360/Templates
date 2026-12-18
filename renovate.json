@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>mairie360/renovate-config"],
+  "packageRules": [
+    {
+      "description": "The reusable workflows are referenced twice in cicd.yml and promote.yml (`uses:` and the `cicd_version` input): bump both in one PR.",
+      "matchPackageNames": ["mairie360/CICD"],
+      "groupName": "mairie360/CICD"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Keep the cicd_version input of the publication workflows on the mairie360/CICD commit and tag of their `uses:` ref (bumped by the github-actions manager).",
+      "fileMatch": ["^\\.github/workflows/(cicd|promote)\\.yml$"],
+      "matchStrings": [
+        "cicd_version:\\s*\"?(?<currentDigest>[a-f0-9]{40})\"?\\s*#\\s*(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "mairie360/CICD",
+      "datasourceTemplate": "github-tags"
+    }
+  ]
+}
